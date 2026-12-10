@@ -1,0 +1,40 @@
+// x64dbg / x32dbg conditional VM execution trace script
+// Usage:
+//   1. Break at VMEnter (or VM dispatcher entry) on an authorized target in sandbox.
+//   2. Set $vm_exit to the native return address after VMExit (or 0 to stop only on $max_steps).
+//   3. Set $trace_file path and $max_steps limit, then run script via x64dbg Script tab or x64dbgMCP.
+//   4. Feed the output CSV into scripts/handler_classify.py.
+//
+// NOTE: Uses architecture-agnostic register aliases (cip, cax, cbx, ccx, cdx, csi, cdi, cbp, csp)
+//       so the same script parses on both x64dbg and x32dbg. Verify breakpoints sit outside self-hash ranges.
+
+var $vm_start
+var $vm_exit
+var $max_steps
+
+// FILL before executing on a specific sample (replace 0 with runtime VA or module+RVA):
+$vm_start = cip
+$vm_exit = 0
+$max_steps = 50000
+
+// Write CSV header line consumed by scripts/handler_classify.py --format csv
+TraceSetLogFile "vm_trace.csv"
+TraceSetLog "0,{p:cip},{i:cip},{p:cax},{p:rbx},{p:rcx},{p:rdx},{p:rsi},{p:rdi},{p:rbp},{p:rsp},{p:[csp]}"
+// For x32dbg (32-bit target), replace rbx..rsp above with cbx,ccx,cdx,csi,cdi,cbp,csp.
+
+// Avoid logging calls into unrelated system DLLs if VMExit is unset; comment out if tracing native API stubs.
+log "vm-protector-re: tracing from {p:$vm_start}, stop_ea={p:$vm_exit}, max_steps={d:$max_steps}"
+
+cmp $vm_exit, 0
+je trace_by_count
+
+ticnd "cip == $vm_exit", $max_steps
+jmp trace_done
+
+trace_by_count:
+ticnd "0", $max_steps
+
+trace_done:
+TraceSetLog ""
+log "vm-protector-re: trace stopped at cip={p:cip}. Output saved to vm_trace.csv"
+ret
