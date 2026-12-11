@@ -6,13 +6,13 @@ skill faster, with the same technical substance and no invented content.
 
 ## What this is
 - One distilled `SKILL.md` per skill, same folder layout as the repo (`skills/<name>/SKILL.md`).
-- **29/29 skills** rewritten. Total: **2241 → 1614 lines (~27% leaner)**.
+- **30/30 skills** rewritten. The 29 skills with upstream originals went **2241 → 1614 lines (~27% leaner)**; the added `anti-agent-hardening` skill brings the distilled library to **1700 lines**.
 - Only the top-level `SKILL.md` was touched. **`references/`, `scripts/`, `playbooks/`, `assets/` are kept as-is** — they are the deep catalogs the SKILL.md links into (progressive disclosure), so shrinking them would lose real content. Every link in the distilled files still points at the original `references/…` and `scripts/…` paths.
 
 ## Distillation rules
 **KEPT (verbatim or tightly condensed):**
 - Frontmatter `name` + `description` (unchanged — these drive skill routing/triggering).
-- "When to use" and every **Route elsewhere** link to sibling skills (the routing graph is load-bearing).
+- The "Use when" / "When to use" intent line and every **Route** / **Route elsewhere** link to sibling skills (the routing graph is load-bearing).
 - All **techniques, decision tables, constant/offset/magic-value tables, technique lists**, and "if X → Y" rules.
 - Code/command blocks, API names, CVE IDs, VID/PIDs, byte offsets, formulas.
 - Relative links to `references/`, `scripts/`, `playbooks/`.
@@ -29,13 +29,13 @@ skill faster, with the same technical substance and no invented content.
 ```
 RE-Skill-distilled/
   README.md              ← this file
-  skills/<name>/SKILL.md  ← 29 distilled entry points
+  skills/<name>/SKILL.md  ← 30 distilled entry points
 ```
 To use: drop a distilled `SKILL.md` over the original in a working copy of the repo (the `references/`/`scripts/` beside it are unchanged and still resolve), or keep both and compare.
 
-## Skills (29)
+## Skills (30)
 `overview` · `research-rigor` · `skill-learner` · `reverse-engineering` · `cracking` ·
-`cracking-license-re` · `vm-protector-re` · `binary-exploitation` · `crypto-attacks` ·
+`cracking-license-re` · `vm-protector-re` · `anti-agent-hardening` · `binary-exploitation` · `crypto-attacks` ·
 `malware-analysis` · `ctf-workflow` · `pentest` · `web-security` · `network-recon-osint` ·
 `digital-forensics-ir` · `cloud-security` · `secops-purple-grc` · `ai-llm-security` ·
 `ot-ics-security` · `windows-kernel` · `dma-attack` · `anti-cheat` · `linux-platform-security` ·

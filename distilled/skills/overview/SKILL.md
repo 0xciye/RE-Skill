@@ -21,6 +21,7 @@ description: "Route a security, reverse-engineering, cracking, CTF, or game-secu
 | Cracking, license/activation, keygen, patching (measured loop) | cracking | cracking-license-re, reverse-engineering, skill-learner |
 | Deep cracking: honeypot filter, env-token capture, custom VM devirt, bijective inverses | cracking-license-re | cracking, reverse-engineering, crypto-attacks |
 | Commercial VM protectors (VMProtect, Themida/WinLicense, Code Virtualizer, Enigma) | vm-protector-re | reverse-engineering, cracking, research-rigor |
+| Analyst-directed anti-AI/anti-RE hardening: evidence poison/decoys, drifting values, analyzer-OOM exhaustion traps, cross-artifact entanglement, runtime anti-debug shields | anti-agent-hardening | reverse-engineering, cracking-license-re, vm-protector-re |
 | Native memory-corruption → PoC (stack/heap/fmtstr/ROP/seccomp) | binary-exploitation | reverse-engineering, linux-platform-security, windows-kernel |
 | Weak embedded crypto / RNG ID & breaking | crypto-attacks | reverse-engineering, anti-cheat |
 | Suspicious sample/script/doc triage, sandbox, YARA, IoCs, Volatility 3 | malware-analysis | reverse-engineering, crypto-attacks, digital-forensics-ir |
