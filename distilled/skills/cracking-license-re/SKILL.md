@@ -16,6 +16,7 @@ Keep **one** incremental `analyze.py` + **one** standalone `solve.py` per target
 ## 1. Survey protections before deep decompilation
 - Reuse base triage ([reverse-engineering](../reverse-engineering/SKILL.md) §2). Managed/packaged → decompile metadata/bytecode before native bridges. Fold global-seeded constant decoders, lazy string decryptors, encoded pointer tables, and algebraic opaque predicates offline before core checks.
 - Validation diverges at startup → inspect early init hooks statically (TLS callbacks, `.init_array`, `__mod_init_func`, `JNI_OnLoad`, static ctors) for clean vs debugged sentinel constants, not interactive stepping.
+- **.NET:** `de4dot --detect` then `de4dot` deobfuscate (keep the original); decompile with `ilspycmd -p`; prefer IL-patch (`ldc.i4.1; ret` to force a bool gate) over C# recompile, and script metadata edits with dnlib; async/`yield` validators compile to `MoveNext()` state machines (read IL, not the C# view); a module `.cctor` may run anti-tamper first.
 
 ## 2. Defeat honeypots, capture clean environment tokens
 - **Honeypot early-check filter:** readable strings / passing early loops may be decoys whose mismatch is discarded downstream behind an opaque predicate. Trace every helper's return/out-param to the authoritative gate; validate recovered chunks against key-derived output/feature decryptors + a clean run.
